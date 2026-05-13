@@ -39,35 +39,7 @@ output "node_pool_name" {
   value       = google_container_node_pool.primary_nodes.name
 }
 
-# Node pool machine type
-output "node_machine_type" {
-  description = "The machine type used by nodes in the pool"
-  value       = google_container_node_pool.primary_nodes.machine_type
-}
 
-# Kubectl configuration command
-output "kubectl_command" {
-  description = "Command to configure kubectl access to the cluster"
-  value       = "gcloud container clusters get-credentials ${google_container_cluster.primary.name} --region ${google_container_cluster.primary.location}"
-}
-
-# Kubectl configuration with explicit project
-output "kubectl_command_with_project" {
-  description = "Command to configure kubectl access with explicit project"
-  value       = "gcloud container clusters get-credentials ${google_container_cluster.primary.name} --region ${google_container_cluster.primary.location} --project ${var.project_id}"
-}
-
-# Cluster status
-output "cluster_status" {
-  description = "The current status of the GKE cluster"
-  value       = google_container_cluster.primary.status
-}
-
-# Node pool status
-output "node_pool_status" {
-  description = "The current status of the node pool"
-  value       = google_container_node_pool.primary_nodes.status
-}
 
 # Number of nodes in the pool
 output "node_count" {

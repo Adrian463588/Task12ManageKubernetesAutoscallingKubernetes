@@ -26,10 +26,10 @@ resource "google_container_cluster" "primary" {
 
   # Remove default node pool to use custom configuration
   remove_default_node_pool = true
+  initial_node_count       = 1
 
   # Initial Kubernetes version for autoscaling/v2 API support
-  # Version 1.29+ supports the latest HPA features
-  initial_node_version = var.kubernetes_version
+  # Removed min_master_version to use default
 
   # Enable network policy for security
   network_policy {
@@ -90,17 +90,10 @@ resource "google_container_node_pool" "primary_nodes" {
   # Node count configuration
   initial_node_count = var.node_count
 
-  # Machine type for the nodes
-  # e2-medium provides 2 vCPU and 4GB memory per node
-  machine_type = var.machine_type
 
-  # Disk configuration for nodes
-  disk_type    = "pd-standard"
-  disk_size_gb = 100
 
   # Autoscaling configuration
   autoscaling {
-    enabled      = var.enable_autoscaling
     min_node_count = var.min_node_count
     max_node_count = var.max_node_count
   }
@@ -113,6 +106,13 @@ resource "google_container_node_pool" "primary_nodes" {
 
   # Node configuration
   node_config {
+    # Machine type for the nodes
+    machine_type = var.machine_type
+    
+    # Disk configuration for nodes
+    disk_type    = "pd-standard"
+    disk_size_gb = 100
+
     # OAuth scopes for node access
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform",
@@ -131,11 +131,6 @@ resource "google_container_node_pool" "primary_nodes" {
     resource_labels = {
       managed_by = "terraform"
       project    = var.cluster_name
-    }
-
-    # Enable gke-encryption for data at rest
-    encryption_config {
-      kms_key_name = var.kms_key_name
     }
   }
 

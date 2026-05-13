@@ -16,16 +16,3 @@ spec:
       target:
         type: Utilization
         averageUtilization: 75
-  behavior:
-    scaleUp:
-      stabilizationWindowSeconds: 15
-      policies:
-      - type: Percent
-        value: 100
-        periodSeconds: 15
-    scaleDown:
-      stabilizationWindowSeconds: 300
-      policies:
-      - type: Percent
-        value: 10
-        periodSeconds: 60
